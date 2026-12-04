@@ -115,7 +115,7 @@ could fill the set, so treat remote codes as advisory.
 Consume the crate by pinning a git revision in `Cargo.toml`:
 
 ```toml
-coded-error = { git = "https://github.com/qtpi-bonding/coded-error.git", rev = "<revision>" }
+coded-error = { git = "https://github.com/systematic-coder/coded-error.git", rev = "<revision>" }
 ```
 
 The check script routes cargo through `cargo-slot`; set `CARGO_SLOT` to
