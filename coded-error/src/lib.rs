@@ -1,4 +1,22 @@
 //! Typed, coded errors. See the repository README for the model.
+//!
+//! With no features that need `std` the crate is `#![no_std]` and uses `alloc`.
+#![cfg_attr(
+    not(any(
+        feature = "anyhow",
+        feature = "serde",
+        feature = "grpc",
+        feature = "mcp",
+        feature = "acp",
+        feature = "proto",
+        feature = "sqlx"
+    )),
+    no_std
+)]
+
+extern crate alloc;
+
+use alloc::vec::Vec;
 
 mod chain;
 mod class;
@@ -48,7 +66,7 @@ pub use carry::{
 };
 
 /// An error with a stable, namespaced code and a class.
-pub trait CodedError: std::error::Error {
+pub trait CodedError: core::error::Error {
     /// Namespaced, stable: `grorg.action.not_found`.
     fn code(&self) -> &'static str;
     /// Runtime value: a variant may compute it from its fields.
@@ -88,6 +106,12 @@ pub fn dedup_entries(entries: Vec<CodeEntry>) -> Vec<CodeEntry> {
         }
     }
     out
+}
+
+/// What the derive's generated code names, so it needs no `std` path.
+#[doc(hidden)]
+pub mod __private {
+    pub use alloc::vec::Vec;
 }
 
 /// The facts every boundary mapping works from.

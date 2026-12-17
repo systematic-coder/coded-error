@@ -9,6 +9,16 @@ $SLOT cargo fmt --all -- --check
 $SLOT cargo clippy --workspace --all-targets --all-features -- -D warnings
 $SLOT cargo test --workspace --all-features
 $SLOT cargo check -p coded-error --no-default-features
+
+# no_std: without features that need std the crate must build for a target with no std.
+# A missing target is a failure, not a skip: this script installs nothing, so install it
+# first. NO_STD_TARGET exists so the failure path can be tried with a missing target.
+TARGET="${NO_STD_TARGET:-thumbv7em-none-eabihf}"
+if ! command -v rustup >/dev/null || ! rustup target list --installed | grep -qx "$TARGET"; then
+    echo "no_std target $TARGET is not installed: run 'rustup target add $TARGET' (this script installs nothing), then run it again" >&2
+    exit 1
+fi
+$SLOT cargo check -p coded-error --no-default-features --target "$TARGET"
 for f in serde grpc http mcp acp cli proto sqlx; do
     $SLOT cargo check -p coded-error --no-default-features --features "$f"
 done

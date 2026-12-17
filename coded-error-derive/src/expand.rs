@@ -155,8 +155,8 @@ pub fn expand(input: &DeriveInput) -> syn::Result<TokenStream> {
             pub const ALL_CODES: &'static [&'static str] = &[#(#all_codes),*];
         }
         impl #impl_g ::coded_error::CodeCatalog for #name #ty_g #where_g {
-            fn codes() -> ::std::vec::Vec<::coded_error::CodeEntry> {
-                let mut __entries = ::std::vec::Vec::new();
+            fn codes() -> ::coded_error::__private::Vec<::coded_error::CodeEntry> {
+                let mut __entries = ::coded_error::__private::Vec::new();
                 #(#catalog)*
                 ::coded_error::dedup_entries(__entries)
             }

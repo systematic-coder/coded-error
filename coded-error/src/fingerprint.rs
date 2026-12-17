@@ -1,4 +1,6 @@
 use crate::ErrorClass;
+use alloc::format;
+use alloc::string::String;
 use sha2::{Digest, Sha256};
 
 /// Groups errors. Not a security value. Excludes message, file, line and

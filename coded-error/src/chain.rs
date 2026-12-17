@@ -1,5 +1,7 @@
 use crate::ErrorClass;
-use std::error::Error;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+use core::error::Error;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Origin {

@@ -1,4 +1,6 @@
 use crate::{fingerprint, CodedError, ErrorClass, Facts};
+use alloc::borrow::ToOwned;
+use alloc::string::String;
 
 /// The portable error record. Its JSON is identical to the proto3-JSON of
 /// `coded_error.v1.ErrorInfo` because `class` is a string there too.

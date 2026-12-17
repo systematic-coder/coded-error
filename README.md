@@ -22,6 +22,12 @@ The derive supports enums only, not structs. With
 `default-features = false` the core depends only on `coded-error-derive` and
 `sha2`; the default `anyhow` feature adds `anyhow`.
 
+The crate is `#![no_std]` (with `alloc`) unless a feature that needs `std` is on:
+`anyhow`, `serde` (so also `http`), `grpc`, `mcp`, `acp`, `proto`, `sqlx`. With
+`default-features = false` it builds for targets with no `std`, and a `#![no_std]`
+crate can use `#[derive(CodedError)]`; `scripts/check.sh` checks
+`thumbv7em-none-eabihf` and fails when that target is not installed.
+
 ## Features
 
 | Feature | Integration |

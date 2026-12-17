@@ -20,7 +20,7 @@ sqlx = ["dep:sqlx-core"]
 
 [dependencies]
 coded-error-derive = { path = "../coded-error-derive", version = "0.3.0" }
-sha2 = "0.10"
+sha2 = { version = "0.10", default-features = false }
 anyhow = { version = "1", optional = true }
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = { version = "1", optional = true }

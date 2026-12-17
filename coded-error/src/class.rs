@@ -1,5 +1,7 @@
-use std::fmt;
-use std::str::FromStr;
+use alloc::borrow::ToOwned;
+use alloc::string::String;
+use core::fmt;
+use core::str::FromStr;
 
 /// How an error should be treated. Separate from the code: class Unknown on
 /// a real code is honest, only the code `unknown` marks an adoption gap.
@@ -45,7 +47,7 @@ impl fmt::Display for ParseClassError {
     }
 }
 
-impl std::error::Error for ParseClassError {}
+impl core::error::Error for ParseClassError {}
 
 impl FromStr for ErrorClass {
     type Err = ParseClassError;
